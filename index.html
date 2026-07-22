@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StylePulse AI - Personal Outfit Recommender based on real-time fashion trends, weather, aesthetic vibes, and occasions.">
+    <title>StylePulse AI | Trend-Based Outfit Recommender & Lookbook Studio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Top Trend Radar Banner -->
+    <div class="trend-radar-banner" id="trendRadarBanner">
+        <div class="ticker-wrapper">
+            <span class="radar-label"><i class="fa-solid fa-bolt">null</i> TREND RADAR 2026</span>
+            <div class="ticker-content">
+                <span>🔥 Quiet Luxury (+142% interest)</span>
+                <span>•</span>
+                <span>✨ Urban Techwear & Cargo Revival</span>
+                <span>•</span>
+                <span>🌿 Parisian Linen & Earth Tones</span>
+                <span>•</span>
+                <span>⚡ Y2K Futuristic Cyberpunk</span>
+                <span>•</span>
+                <span>☕ Espresso & Warm Mocha Palettes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                <span class="logo-text">Style<span class="logo-accent">Pulse</span></span>
+                <span class="badge-ai">AI TRENDS</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#recommend-wizard" class="nav-link active"><i class="fa-solid fa-compass"></i> Style Matcher</a>
+                <a href="#lookbooks" class="nav-link"><i class="fa-solid fa-shirt"></i> Trend Lookbooks</a>
+                <a href="#studio" class="nav-link"><i class="fa-solid fa-layer-group"></i> Mix & Match Studio</a>
+                <a href="#trends" class="nav-link"><i class="fa-solid fa-chart-line"></i> Color Radar</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-outline drawer-trigger" id="openWardrobeBtn" title="Saved Wardrobe">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="btn-text">My Wardrobe</span>
+                    <span class="cart-count-badge" id="savedCountBadge">0</span>
+                </button>
+                <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-pill">
+                        <i class="fa-solid fa-sparkles"></i> AI-Powered Fashion Intelligence
+                    </div>
+                    <h1 class="hero-title">Step Out in Looks<br><span class="text-gradient">Driven by Real-Time Trends</span></h1>
+                    <p class="hero-subtitle">Stop guessing what to wear. Get instant curated outfit recommendations tailored to your occasion, current weather, and top runway aesthetics.</p>
+                    <div class="hero-actions">
+                        <a href="#recommend-wizard" class="btn btn-primary btn-lg"><i class="fa-solid fa-wand-magic-sparkles"></i> Find My Outfit</a>
+                        <a href="#studio" class="btn btn-glass btn-lg"><i class="fa-solid fa-sliders"></i> Open Mix & Match Studio</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">500+</span>
+                            <span class="stat-desc">Curated Outfits</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-num">98.4%</span>
+                            <span class="stat-desc">Trend Harmony</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-num">Daily</span>
+                            <span class="stat-desc">Radar Updates</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-card-stack">
+                        <div class="trend-card-preview floating-card-1">
+                            <div class="card-tag">🔥 #1 TRENDING</div>
+                            <img src="assets/outfit_quiet_luxury.png" alt="Quiet Luxury Outfit" class="preview-img">
+                            <div class="preview-info">
+                                <h3>Quiet Luxury Minimalist</h3>
+                                <p>Beige Trench + Cashmere Knit + Pleated Trousers</p>
+                            </div>
+                        </div>
+                        <div class="trend-card-preview floating-card-2">
+                            <div class="card-tag tag-cyber">⚡ TECHWEAR</div>
+                            <img src="assets/outfit_streetwear.png" alt="Streetwear Outfit" class="preview-img">
+                            <div class="preview-info">
+                                <h3>Urban Street Tech</h3>
+                                <p>Graphic Oversized Hoodie + Cargo Pants</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Style Matcher Wizard Section -->
+        <section class="section-wizard" id="recommend-wizard">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-robot"></i> AI RECOMMENDATION ENGINE</span>
+                    <h2 class="section-title">The Interactive Style Matcher</h2>
+                    <p class="section-subtitle">Answer 4 quick questions to get your personalized, trend-matched outfit prescription.</p>
+                </div>
+
+                <div class="wizard-card glass-panel">
+                    <div class="wizard-progress-bar">
+                        <div class="progress-fill" id="wizardProgress" style="width: 25%;"></div>
+                    </div>
+                    <div class="wizard-steps-header">
+                        <div class="step-indicator active" data-step="1">
+                            <span class="step-num">1</span>
+                            <span class="step-title">Occasion</span>
+                        </div>
+                        <div class="step-indicator" data-step="2">
+                            <span class="step-num">2</span>
+                            <span class="step-title">Aesthetic</span>
+                        </div>
+                        <div class="step-indicator" data-step="3">
+                            <span class="step-num">3</span>
+                            <span class="step-title">Weather</span>
+                        </div>
+                        <div class="step-indicator" data-step="4">
+                            <span class="step-num">4</span>
+                            <span class="step-title">Fit Style</span>
+                        </div>
+                    </div>
+
+                    <form id="wizardForm" onsubmit="return false;">
+                        <!-- Step 1: Occasion -->
+                        <div class="wizard-step-pane active" id="step1">
+                            <h3 class="pane-title"><i class="fa-solid fa-calendar-day"></i> What occasion are you dressing for?</h3>
+                            <div class="option-grid">
+                                <label class="option-card">
+                                    <input type="radio" name="occasion" value="casual" checked>
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                                        <span class="option-name">Casual Everyday</span>
+                                        <span class="option-sub">Coffee runs, errands, relaxed hangouts</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="occasion" value="date_night">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-wine-glass"></i></div>
+                                        <span class="option-name">Date Night</span>
+                                        <span class="option-sub">Dinner, cocktail bars, romantic vibes</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="occasion" value="office">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-briefcase"></i></div>
+                                        <span class="option-name">Smart Work & Office</span>
+                                        <span class="option-sub">Meetings, creative studio, sleek professional</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="occasion" value="party">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                                        <span class="option-name">Party & Nightlife</span>
+                                        <span class="option-sub">Clubs, rooftop parties, music events</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="occasion" value="vacation">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-plane"></i></div>
+                                        <span class="option-name">Vacation & Resort</span>
+                                        <span class="option-sub">Beach getaway, poolside, travel chic</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="occasion" value="streetwear">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-city"></i></div>
+                                        <span class="option-name">Urban Exploration</span>
+                                        <span class="option-sub">Concerts, photo walks, street style</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Aesthetic -->
+                        <div class="wizard-step-pane" id="step2">
+                            <h3 class="pane-title"><i class="fa-solid fa-palette"></i> Choose your target aesthetic trend</h3>
+                            <div class="option-grid">
+                                <label class="option-card">
+                                    <input type="radio" name="aesthetic" value="quiet_luxury" checked>
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-gem"></i></div>
+                                        <span class="option-name">Quiet Luxury / Old Money</span>
+                                        <span class="option-sub">Clean lines, neutral cashmeres, muted elegance</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="aesthetic" value="streetwear">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-shirt"></i></div>
+                                        <span class="option-name">Urban Techwear & Street</span>
+                                        <span class="option-sub">Cargos, hoodies, high-top sneakers, heavy accessories</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="aesthetic" value="parisian">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-tower-observation"></i></div>
+                                        <span class="option-name">Parisian Minimalist</span>
+                                        <span class="option-sub">Classic trench, Breton stripes, structured trousers</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="aesthetic" value="y2k">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-bolt"></i></div>
+                                        <span class="option-name">Y2K & Cyber Retro</span>
+                                        <span class="option-sub">Metallics, retro graphics, statement sunglasses</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="aesthetic" value="boho">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-sun"></i></div>
+                                        <span class="option-name">Boho Coastal Chic</span>
+                                        <span class="option-sub">Flowy linens, earth tones, woven accessories</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Weather -->
+                        <div class="wizard-step-pane" id="step3">
+                            <h3 class="pane-title"><i class="fa-solid fa-cloud-sun"></i> What is the current weather/climate?</h3>
+                            <div class="option-grid">
+                                <label class="option-card">
+                                    <input type="radio" name="weather" value="warm" checked>
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-sun text-amber"></i></div>
+                                        <span class="option-name">Sunny & Warm (24°C+)</span>
+                                        <span class="option-sub">Lightweight, breathable, summer vibes</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="weather" value="mild">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-leaf text-emerald"></i></div>
+                                        <span class="option-name">Crisp & Mild (15°C - 23°C)</span>
+                                        <span class="option-sub">Perfect for light layering & jackets</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="weather" value="cold">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-snowflake text-indigo"></i></div>
+                                        <span class="option-name">Chilly & Cold (Below 15°C)</span>
+                                        <span class="option-sub">Cozy knits, wool coats, heavy boots</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="weather" value="rainy">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-cloud-showers-heavy text-cyan"></i></div>
+                                        <span class="option-name">Rainy & Overcast</span>
+                                        <span class="option-sub">Water-resistant outerwear & dark boots</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Fit Style -->
+                        <div class="wizard-step-pane" id="step4">
+                            <h3 class="pane-title"><i class="fa-solid fa-sliders"></i> Preferred Fit & Silhouette</h3>
+                            <div class="option-grid">
+                                <label class="option-card">
+                                    <input type="radio" name="fit" value="oversized" checked>
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-maximize"></i></div>
+                                        <span class="option-name">Relaxed & Oversized</span>
+                                        <span class="option-sub">Comfortable drape, dropped shoulders</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="fit" value="tailored">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-scissors"></i></div>
+                                        <span class="option-name">Sleek & Tailored</span>
+                                        <span class="option-sub">Structured shoulders, sharp silhouette</span>
+                                    </div>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="fit" value="layered">
+                                    <div class="option-content">
+                                        <div class="option-icon"><i class="fa-solid fa-layer-group"></i></div>
+                                        <span class="option-name">Multi-Layered Statement</span>
+                                        <span class="option-sub">Outerwear depth, textured combination</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Wizard Nav Buttons -->
+                        <div class="wizard-controls">
+                            <button type="button" class="btn btn-outline" id="wizardPrevBtn" style="display: none;"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                            <button type="button" class="btn btn-primary" id="wizardNextBtn">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+                            <button type="button" class="btn btn-accent btn-glow" id="wizardSubmitBtn" style="display: none;"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Outfit Prescription</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Result Box (Hidden by default, shown after generate) -->
+                <div class="result-container" id="recommendationResult" style="display: none;">
+                    <div class="result-card glass-panel-glow">
+                        <div class="result-header">
+                            <div class="match-score-badge"><i class="fa-solid fa-fire"></i> 98.6% TREND HARMONY MATCH</div>
+                            <h2 class="result-title" id="resTitle">The Quiet Luxury Autumn Ensemble</h2>
+                            <p class="result-subtitle" id="resDescription">A perfectly balanced combination of camel trench coat outerwear, ultra-soft cashmere knitwear, and structured tailored trousers.</p>
+                        </div>
+
+                        <div class="result-body">
+                            <div class="result-image-wrapper">
+                                <img src="assets/outfit_quiet_luxury.png" alt="Recommended Outfit" id="resImage" class="res-img">
+                                <div class="palette-bar" id="resPaletteBar">
+                                    <span class="color-dot" style="background: #D4B895;" title="Sand Beige #D4B895"></span>
+                                    <span class="color-dot" style="background: #F5EBE6;" title="Warm Cream #F5EBE6"></span>
+                                    <span class="color-dot" style="background: #3D2314;" title="Espresso Leather #3D2314"></span>
+                                    <span class="color-dot" style="background: #1A1A1A;" title="Charcoal #1A1A1A"></span>
+                                </div>
+                            </div>
+
+                            <div class="result-breakdown">
+                                <h3 class="breakdown-heading"><i class="fa-solid fa-list-check"></i> Outfit Stack Components</h3>
+                                <ul class="component-list" id="resComponents">
+                                    <li><i class="fa-solid fa-vest"></i> <strong>Outerwear:</strong> Double-Breasted Tailored Camel Trench Coat</li>
+                                    <li><i class="fa-solid fa-shirt"></i> <strong>Top:</strong> Cable-Knit Cashmere Crewneck (Off-White)</li>
+                                    <li><i class="fa-solid fa-socks"></i> <strong>Bottom:</strong> Pleated High-Waist Wool-Blend Trousers</li>
+                                    <li><i class="fa-solid fa-shoe-prints"></i> <strong>Footwear:</strong> Burnished Calfskin Penny Loafers</li>
+                                    <li><i class="fa-solid fa-glasses"></i> <strong>Accessories:</strong> Gold Mesh Watch & Minimal Leather Cardholder</li>
+                                </ul>
+
+                                <div class="ai-reasoning-box">
+                                    <h4><i class="fa-solid fa-brain text-accent"></i> AI Styling Insight</h4>
+                                    <p id="resReasoning">"This combination dominates the Spring 2026 Quiet Luxury index. Tone-on-tone earth neutrals create effortless vertical length while providing adaptable warmth for crisp weather."</p>
+                                </div>
+
+                                <div class="result-actions">
+                                    <button class="btn btn-primary" id="saveResultBtn"><i class="fa-solid fa-heart"></i> Save to My Wardrobe</button>
+                                    <button class="btn btn-outline" id="loadInStudioBtn"><i class="fa-solid fa-sliders"></i> Tweak in Mix Studio</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trend Lookbooks Catalog -->
+        <section class="section-lookbooks" id="lookbooks">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-book-open"></i> RUNWAY & STREET LOOKBOOKS</span>
+                    <h2 class="section-title">Explore Trending Outfits</h2>
+                    <p class="section-subtitle">Browse curated outfit formulas loved by stylists and fashion forecasting platforms.</p>
+                </div>
+
+                <!-- Filters & Search Toolbar -->
+                <div class="toolbar-wrapper glass-panel">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="lookbookSearch" placeholder="Search by garment (e.g. trench, cargos, loafers, hoodie)...">
+                    </div>
+
+                    <div class="filter-pills" id="categoryFilterPills">
+                        <button class="pill-btn active" data-cat="all">All Styles</button>
+                        <button class="pill-btn" data-cat="quiet_luxury">Quiet Luxury</button>
+                        <button class="pill-btn" data-cat="streetwear">Urban Streetwear</button>
+                        <button class="pill-btn" data-cat="parisian">Parisian Minimalist</button>
+                        <button class="pill-btn" data-cat="y2k">Y2K Techwear</button>
+                        <button class="pill-btn" data-cat="resort">Coastal Resort</button>
+                    </div>
+
+                    <div class="sort-wrapper">
+                        <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort:</label>
+                        <select id="sortSelect" class="custom-select">
+                            <option value="trending">Highest Trend Score</option>
+                            <option value="popular">Most Bookmarked</option>
+                            <option value="newest">Latest 2026 Additions</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Lookbook Grid -->
+                <div class="lookbooks-grid" id="lookbooksGrid">
+                    <!-- Dynamic rendering via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Mix & Match Studio Section -->
+        <section class="section-studio" id="studio">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-flask"></i> INTERACTIVE WARDROBE LAB</span>
+                    <h2 class="section-title">The Mix & Match Studio</h2>
+                    <p class="section-subtitle">Pick items from the garment rack to test real-time outfit compatibility and trend harmony.</p>
+                </div>
+
+                <div class="studio-workspace glass-panel">
+                    <!-- Left Closet Selection -->
+                    <div class="closet-selector">
+                        <div class="closet-tabs" id="closetCategoryTabs">
+                            <button class="closet-tab active" data-type="top"><i class="fa-solid fa-shirt"></i> Tops</button>
+                            <button class="closet-tab" data-type="outerwear"><i class="fa-solid fa-vest"></i> Jackets</button>
+                            <button class="closet-tab" data-type="bottom"><i class="fa-solid fa-socks"></i> Bottoms</button>
+                            <button class="closet-tab" data-type="footwear"><i class="fa-solid fa-shoe-prints"></i> Shoes</button>
+                            <button class="closet-tab" data-type="accessory"><i class="fa-solid fa-glasses"></i> Extras</button>
+                        </div>
+                        <div class="closet-items-grid" id="closetItemsGrid">
+                            <!-- Items populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Canvas -->
+                    <div class="studio-canvas">
+                        <div class="canvas-header">
+                            <h3><i class="fa-solid fa-layer-group"></i> Your Outfit Composition</h3>
+                            <button class="btn btn-sm btn-outline" id="clearStudioBtn"><i class="fa-solid fa-rotate-left"></i> Reset Canvas</button>
+                        </div>
+
+                        <div class="canvas-layers">
+                            <div class="canvas-slot" data-slot="outerwear">
+                                <span class="slot-label"><i class="fa-solid fa-vest"></i> Outerwear / Jacket</span>
+                                <div class="slot-content" id="slot-outerwear"><span class="empty-placeholder">Select Outerwear</span></div>
+                            </div>
+                            <div class="canvas-slot" data-slot="top">
+                                <span class="slot-label"><i class="fa-solid fa-shirt"></i> Top / Inner Layer</span>
+                                <div class="slot-content" id="slot-top"><span class="empty-placeholder">Select Top</span></div>
+                            </div>
+                            <div class="canvas-slot" data-slot="bottom">
+                                <span class="slot-label"><i class="fa-solid fa-socks"></i> Pants / Skirt</span>
+                                <div class="slot-content" id="slot-bottom"><span class="empty-placeholder">Select Bottom</span></div>
+                            </div>
+                            <div class="canvas-slot" data-slot="footwear">
+                                <span class="slot-label"><i class="fa-solid fa-shoe-prints"></i> Footwear</span>
+                                <div class="slot-content" id="slot-footwear"><span class="empty-placeholder">Select Footwear</span></div>
+                            </div>
+                            <div class="canvas-slot" data-slot="accessory">
+                                <span class="slot-label"><i class="fa-solid fa-glasses"></i> Accessory</span>
+                                <div class="slot-content" id="slot-accessory"><span class="empty-placeholder">Select Accessory</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Live Harmony Gauge -->
+                        <div class="studio-score-card">
+                            <div class="score-info">
+                                <span class="score-label">Style Harmony Meter</span>
+                                <span class="score-value text-gradient" id="studioScoreValue">0%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="studioMeterFill" style="width: 0%;"></div>
+                            </div>
+                            <p class="score-feedback" id="studioScoreFeedback">Select pieces to analyze outfit color balance and style synergy.</p>
+                            <button class="btn btn-primary btn-block mt-3" id="saveStudioOutfitBtn" disabled><i class="fa-solid fa-heart"></i> Save Custom Outfit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Radar & Trend Analytics -->
+        <section class="section-trends" id="trends">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-badge"><i class="fa-solid fa-chart-line"></i> COLOR & STYLES RADAR</span>
+                    <h2 class="section-title">2026 Trend Color Palettes</h2>
+                    <p class="section-subtitle">Master key color harmonies forecast for this season's top runways.</p>
+                </div>
+
+                <div class="color-palettes-grid">
+                    <div class="palette-card glass-panel">
+                        <div class="palette-swatches">
+                            <div class="swatch" style="background: #3D2314;" title="#3D2314 Dark Espresso"></div>
+                            <div class="swatch" style="background: #C49A70;" title="#C49A70 Warm Oat"></div>
+                            <div class="swatch" style="background: #F3EAE1;" title="#F3EAE1 Cream Milk"></div>
+                        </div>
+                        <div class="palette-details">
+                            <h3>Warm Espresso & Oat</h3>
+                            <span class="trend-badge-sm">+140% Trend Demand</span>
+                            <p>Rich, warm minimalist neutrals ideal for autumnal tailoring & wool layers.</p>
+                        </div>
+                    </div>
+
+                    <div class="palette-card glass-panel">
+                        <div class="palette-swatches">
+                            <div class="swatch" style="background: #1B263B;" title="#1B263B Midnight Blue"></div>
+                            <div class="swatch" style="background: #415A77;" title="#415A77 Slate Grey"></div>
+                            <div class="swatch" style="background: #E0E1DD;" title="#E0E1DD Ice White"></div>
+                        </div>
+                        <div class="palette-details">
+                            <h3>Slate & Midnight Steel</h3>
+                            <span class="trend-badge-sm">+98% Techwear Growth</span>
+                            <p>Cool-toned urban aesthetic favored in modern functional outerwear & footwear.</p>
+                        </div>
+                    </div>
+
+                    <div class="palette-card glass-panel">
+                        <div class="palette-swatches">
+                            <div class="swatch" style="background: #2D4A3E;" title="#2D4A3E Forest Emerald"></div>
+                            <div class="swatch" style="background: #8FA290;" title="#8FA290 Muted Sage"></div>
+                            <div class="swatch" style="background: #E8DBC5;" title="#E8DBC5 Sand Canvas"></div>
+                        </div>
+                        <div class="palette-details">
+                            <h3>Sage & Botanical Canvas</h3>
+                            <span class="trend-badge-sm">+112% Spring Favorite</span>
+                            <p>Organic, grounding earth tones suited for resort wear, linen, and everyday chic.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Slide-out Saved Wardrobe Drawer -->
+    <aside class="wardrobe-drawer" id="wardrobeDrawer">
+        <div class="drawer-overlay" id="drawerOverlay"></div>
+        <div class="drawer-panel">
+            <div class="drawer-header">
+                <h3><i class="fa-solid fa-heart text-accent"></i> My Saved Wardrobe</h3>
+                <button class="drawer-close" id="closeWardrobeBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="drawer-body" id="wardrobeItemsList">
+                <div class="empty-state">
+                    <i class="fa-solid fa-shirt empty-icon"></i>
+                    <p>Your saved wardrobe is currently empty.</p>
+                    <small>Heart any outfit from recommendations or build one in the studio!</small>
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <button class="btn btn-outline btn-block" id="clearWardrobeBtn"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Outfit Quick View Modal -->
+    <div class="modal-backdrop" id="outfitModal">
+        <div class="modal-box glass-panel-glow">
+            <button class="modal-close" id="closeOutfitModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="outfitModalContent">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <span class="logo-text">Style<span class="logo-accent">Pulse</span></span>
+                </a>
+                <p>AI-driven outfit recommendation platform helping you master current fashion trends effortlesssly.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#recommend-wizard">Style Matcher</a></li>
+                    <li><a href="#lookbooks">Trending Lookbooks</a></li>
+                    <li><a href="#studio">Mix & Match Studio</a></li>
+                    <li><a href="#trends">Color Radar</a></li>
+                </ul>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 StylePulse AI. Crafted for fashion enthusiasts.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
